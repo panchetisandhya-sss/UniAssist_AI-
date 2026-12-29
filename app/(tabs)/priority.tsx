@@ -1,0 +1,22 @@
+import { router } from "expo-router";
+import { StyleSheet, Text, View } from "react-native";
+import { ActionButton, Card, Heading, Label, Page, SmallText } from "../../components/ui";
+import { theme } from "../../constants/theme";
+
+const priorities = [
+  { number: "01", title: "Review pending tasks", description: "Choose one meaningful task to complete before moving on.", level: "HIGH PRIORITY", color: theme.danger, background: theme.dangerLight, icon: "◎" },
+  { number: "02", title: "Plan your schedule", description: "Give your study, work and breaks a realistic place in your day.", level: "MEDIUM", color: theme.warning, background: theme.warningLight, icon: "▦" },
+  { number: "03", title: "Connect your apps", description: "Connect supported services to build a more useful overview.", level: "NEXT STEP", color: theme.success, background: theme.successLight, icon: "⌁" },
+];
+export default function PriorityScreen() {
+  return <Page>
+    <Heading eyebrow="A CLEARER WAY FORWARD" title="Priority Center" subtitle="Spend your energy on the things that matter most." />
+    <View style={styles.hero}><View style={styles.heroIcon}><Text style={styles.heroIconText}>◈</Text></View><Text style={styles.heroTitle}>Find your focus.</Text><Text style={styles.heroDescription}>A simple starting point for your day. Recommendations are examples until your tasks and connected services are available.</Text><View style={styles.heroBottom}><View><Text style={styles.heroCount}>03</Text><Text style={styles.heroCountLabel}>FOCUS ITEMS</Text></View><View style={styles.heroDivider} /><View><Text style={styles.heroCount}>01</Text><Text style={styles.heroCountLabel}>HIGH PRIORITY</Text></View></View></View>
+    <Text style={styles.listHeading}>Suggested for you</Text>
+    {priorities.map((item) => <Card key={item.number} style={styles.priorityCard}><View style={styles.cardTop}><View style={styles.numberBox}><Text style={styles.numberText}>{item.number}</Text></View><View style={[styles.badge, { backgroundColor: item.background }]}><Text style={[styles.badgeText, { color: item.color }]}>{item.level}</Text></View></View><View style={styles.itemTitleRow}><View style={[styles.itemIcon, { backgroundColor: item.background }]}><Text style={[styles.itemIconText, { color: item.color }]}>{item.icon}</Text></View><View style={styles.itemCopy}><Label>{item.title}</Label><SmallText>{item.description}</SmallText></View></View></Card>)}
+    <ActionButton title="Manage my tasks  →" onPress={() => router.push("/tasks")} /><ActionButton title="Connect apps" secondary onPress={() => router.push("/connect-apps")} />
+    <SmallText style={styles.note}>DEMO PREVIEW · Priorities are sample recommendations, not generated from personal data.</SmallText>
+  </Page>;
+}
+const styles = StyleSheet.create({ hero: { backgroundColor: theme.dark, borderRadius: 25, padding: 22, gap: 12 }, heroIcon: { width: 44, height: 44, borderRadius: 15, backgroundColor: theme.darkSoft, alignItems: "center", justifyContent: "center" }, heroIconText: { color: theme.lavender, fontSize: 27 }, heroTitle: { color: "#FFFFFF", fontSize: 25, fontWeight: "900", letterSpacing: -0.7 }, heroDescription: { color: "#D4D1EE", fontSize: 12, lineHeight: 20 }, heroBottom: { flexDirection: "row", alignItems: "center", gap: 22, borderTopWidth: 1, borderTopColor: "#403A6A", paddingTop: 15, marginTop: 3 }, heroCount: { color: "#FFFFFF", fontSize: 24, fontWeight: "900" }, heroCountLabel: { color: "#B8B2E5", fontSize: 8, letterSpacing: 1.2, fontWeight: "800", marginTop: 3 }, heroDivider: { height: 35, width: 1, backgroundColor: "#4B4577" }, listHeading: { color: theme.text, fontSize: 17, fontWeight: "900", letterSpacing: -0.3, marginBottom: -7 }, priorityCard: { gap: 14 }, cardTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" }, numberBox: { width: 35, height: 35, borderRadius: 12, backgroundColor: theme.background, alignItems: "center", justifyContent: "center" }, numberText: { color: theme.muted, fontSize: 11, fontWeight: "900" }, badge: { borderRadius: 8, paddingHorizontal: 9, paddingVertical: 6 }, badgeText: { fontSize: 8, fontWeight: "900", letterSpacing: 0.8 }, itemTitleRow: { flexDirection: "row", gap: 12, alignItems: "flex-start" }, itemIcon: { width: 42, height: 42, borderRadius: 14, alignItems: "center", justifyContent: "center" }, itemIconText: { fontSize: 23, fontWeight: "800" }, itemCopy: { flex: 1, gap: 6 }, note: { textAlign: "center", fontSize: 9, letterSpacing: 0.4, lineHeight: 15, paddingHorizontal: 8 },
+});

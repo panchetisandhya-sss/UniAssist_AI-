@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Uni Assist AI",
+    "slug": "uni-assist-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "uniassistai",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "android": {
+      "package": "com.uniassistai.app"
+    }
+  }
+}
